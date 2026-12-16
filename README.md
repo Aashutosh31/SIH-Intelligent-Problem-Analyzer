@@ -102,7 +102,7 @@ Open the Vite URL (default `http://localhost:5173`).
 
 | Variable | Required | Description |
 |---|---|---|
-| `VITE_API_URL` | yes (production) | Backend base URL (no trailing slash). Missing → loud config error. |
+| `VITE_API_URL` | yes (production) | Backend origin without an `/api` suffix or trailing slash. Missing → loud config error. |
 
 ## MongoDB Atlas Setup
 
@@ -142,7 +142,7 @@ The frontend never sees provider details or either API key.
 
 1. Import the repo and set the **Root Directory** to `frontend`.
 2. Add the build-time env var:
-   - `VITE_API_URL` = `https://<your-backend>.onrender.com`
+   - `VITE_API_URL` = your backend origin, for example `https://api.example.com`
 3. Build command: `npm run build` · Output: `dist`.
 4. Set the Node version to 22 (see Vercel settings). No `vercel.json` is
    required; the Vite build output is served as a static SPA.
@@ -163,7 +163,7 @@ in Vercel — `VITE_*` variables are inlined into the client bundle.
 | `GEMINI_MODEL` | `gemini-3.6-flash` |
 | `GROQ_API_KEY` | Groq Console key (optional — enables fallback) |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` |
-| `FRONTEND_URL` | `https://<your-app>.vercel.app` (exact origin) |
+| `FRONTEND_URL` | Exact frontend origin, for example `https://app.example.com` |
 | `NODE_ENV` | `production` |
 | `PORT` | auto-assigned by Render (server honors `process.env.PORT`) |
 
